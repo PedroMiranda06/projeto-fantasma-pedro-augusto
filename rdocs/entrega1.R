@@ -1,5 +1,3 @@
-source("rdocs/source/packages.R")
-
 # ---------------------------------------------------------------------------- #
 
 #        ______   _____  ________      ________ 
@@ -33,11 +31,11 @@ source("rdocs/source/packages.R")
 # Depois alteraram a base para o "hermes_emporio_ajustada", fiz o mesmo 
 # procedimento com ele.
 library(readxl)
+library(tidyverse)
 hermes_emporio = read_excel("hermes_emporio_ajustada.xlsx")
 view(hermes_emporio)
 #
 # Agora vou juntar todas aquelas planilhas separadas numa super planilha só:
-library(tidyverse)
 
 clientes = read_excel("hermes_emporio_ajustada.xlsx", sheet = "infos_clientes")
 vendas = read_excel("hermes_emporio_ajustada.xlsx", sheet = "relatorio_vendas")
@@ -84,3 +82,6 @@ View(analise_receita)
 # Vou tentar exportar a tabela para o diretório do Github para poder jogá-la no
 # Power BI.
 write.csv(analise_receita, "analise_receita.csv")
+# Descobri agora que não precisa colocar no Power BI por agora, tenho que 
+# entregar no  arquivo .qmd
+# 

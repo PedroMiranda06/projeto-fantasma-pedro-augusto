@@ -8,17 +8,6 @@ source("rdocs/entrega1.R")
 #| include: false
 ```
 
-```{r}
-# Rodar apenas uma vez na vida!
-## Instalando o tinytex(pacote apenas)
-### CRAN version
-install.packages('tinytex')
-
-
-## Baixando o tinytex
-library(tinytex)
-tinytex::install_tinytex()
-```
 
 # Objetivo
 
@@ -38,43 +27,23 @@ Esse template foi criado para o alocado conseguir observar como ficaria sua aná
 
 ```
 
-
 ::: {#quad- layout-align="center" quad-pos="H"}
 ```{=latex}
 
-
-
 ```
 
-Medidas resumo da 
+Medidas resumo da
 :::
-
-
 
 ::: {#tbl-modalidades layout-align="center" tbl-pos="H"}
 ```{=latex}
-
-
 ```
-
-
 :::
-
-
-
 
 $\ref{fig-}$
 
 [@tbl-]
 
-
 [**Quadro** @quad-]
 
-
 ..
-
-
-
-
-
-
