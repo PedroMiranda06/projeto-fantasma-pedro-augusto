@@ -1,3 +1,5 @@
+source("rdocs/source/packages.R")
+
 # ---------------------------------------------------------------------------- #
 
 #        ______   _____  ________      ________ 
@@ -85,3 +87,42 @@ write.csv(analise_receita, "analise_receita.csv")
 # Descobri agora que não precisa colocar no Power BI por agora, tenho que 
 # entregar no  arquivo .qmd
 # 
+# Quero fazer um gráfico para analisar a média geral de todas as lojas juntas, e
+# uma segunda análise de cada loja individualmente, para dar uma profundidade 
+# maneira nas análises
+#
+# Para fazer isso vou criar uma nova tabela que faz a média de todos as lojas:
+receita_geral_ano <- analise_receita |>
+  group_by(Ano) |>
+  summarise(Receita_Media_Reais = mean(Receita_Media_Reais, na.rm = TRUE)) 
+#
+# Agora vou fazer o gráfico massa
+grafico_conjunto = ggplot(receita_geral_ano, aes(x = Ano, y = Receita_Media_Reais, group = 1)) +
+  geom_line(linewidth = 1, colour = "#A11D21") +
+  geom_point(colour = "#A11D21", size = 2) +
+  labs(
+    title = "Média total das lojas",
+    x = "Ano (Era Heroica)", 
+    y = "Receita média geral em reais (R$)"
+  ) +
+  theme_estat()
+#
+# Agora vou fazer o gráfico, usando um facet_wrap, para mostrar tendências 
+# individuais de cada uma das lojas.
+grafico_individuais = ggplot(analise_receita, aes(x = Ano, y = Receita_Media_Reais, group = NomeLoja)) +
+  geom_line(linewidth = 0.8, colour = "#A11D21") +
+  geom_point(colour = "#A11D21", size = 1.5) +
+  facet_wrap(~ NomeLoja, ) + 
+  labs(
+    x = "Ano (Era Heroica)", 
+    y = "Receita média em reais (R$)"
+  ) +
+  theme_estat() +
+  theme(
+    axis.text.x = element_text(angle = 90, hjust = 1) 
+  )
+#
+# Agora vou salvar os gráficos para por no .qmd:
+ggsave("receita-conjunta.pdf", plot = grafico_conjunto,  width = 158, height = 93, units = "mm")
+
+ggsave("receita-individuais.pdf", plot = grafico_individuais, width = 158, height = 130, units = "mm")
