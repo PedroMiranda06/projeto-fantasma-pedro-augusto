@@ -8,7 +8,6 @@ output-file: "Pedro Augusto Soares de Miranda - análise 1 e 2"
 source("rdocs/entrega1.R")
 ```
 
-
 # Objetivo do Projeto
 
 O seguinte projeto tem como objetivo entender como se comportaram as receitas médias, em reais, das lojas do cliente, nos últimos 10 anos do calendário local (1180 - 1189). Foram feitas análises da receita total da franquia (receita de todas as lojas juntas), e as receitas individuais de cada uma das lojas separadamente. A base de dados foi a tabela "hermes_emporio_ajustado.xlsx" fornecida pelo próprio cliente. As análises foram feitas usando o software RStudio.
@@ -17,7 +16,7 @@ O seguinte projeto tem como objetivo entender como se comportaram as receitas m�
 
 ## Análise 1: Evolução da receita média da franquia entre os anos de 1180 e 1189
 
-Avaliando a evolução temporal da receita média geral da franquia, percebe-se por meio da @fig-receita_conjunta que os valores flutuaram ao longo da década analisada. Observa-se que a receita média iniciou o período no ano 1180 com aproximadamente R$ 2.300, apresentando uma elevação logo no ano seguinte. Em seguida, manteve-se em um patamar relativamente estável, flutuando em torno de R$ 2.400 até sofrer uma retração acentuada por volta do ano 1186, atingindo o menor patamar da série histórica. Posteriormente, houve uma recuperação expressiva e abrupta nos anos finais, culminando nos maiores patamares de receita média ao final do período no ano 1189.
+Avaliando a evolução temporal da receita média geral da franquia, percebe-se por meio da @fig-receita_conjunta que os valores flutuaram ao longo da década analisada. Observa-se que a receita média iniciou o período no ano 1180 com aproximadamente R\$ 2.300, apresentando uma elevação logo no ano seguinte. Em seguida, manteve-se em um patamar relativamente estável, flutuando em torno de R\$ 2.400 até sofrer uma retração acentuada por volta do ano 1186, atingindo o menor patamar da série histórica. Posteriormente, houve uma recuperação expressiva e abrupta nos anos finais, culminando nos maiores patamares de receita média ao final do período no ano 1189.
 
 ```{r}
 #| label: fig-receita_conjunta
