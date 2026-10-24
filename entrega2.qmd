@@ -1,77 +1,61 @@
 ---
 # Nome do arquivo PDF gerado na pasta resultado
-output-file: "Nome do alocado - análise 3 e 4"
+output-file: "Pedro Augusto Soares de Miranda - análise 3 e 4"
 ---
 
 ```{r setup}
-source("rdocs/entrega2.R")
 #| include: false
+source("rdocs/entrega2.R")
 ```
 
+# Objetivo do projeto
 
-```{r}
-# Rodar apenas uma vez na vida!
-## Instalando o tinytex(pacote apenas)
-### CRAN version
-install.packages('tinytex')
+O seguinte projeto tem como objetivo realizar análises estatísticas para compreender o perfil dos clientes e o comportamento de vendas das lojas da holding Hermes Empório Ltda, de propriedade de Hermes, Deus do comércio, dos viajantes e dos mensageiros. Serão conduzidas análises descritivas e de correlação para avaliar a evolução temporal da receita média das lojas, a relação entre a renda anual e o ticket médio dos clientes, o perfil etário dos consumidores por loja na cidade-estado de Atenas, e a identificação dos produtos mais vendidos nas lojas de maior receita em um ano específico. Todas as análises inferenciais consideraram um nível de significância de 5%.
 
+Os dados foram fornecidos pelo cliente, abrangendo informações documentadas de diversas lojas espalhadas por cidades-estado da Grécia Antiga (Atenas, Esparta, Corinto, Tebas, Delfos e Micenas). O banco de dados contempla variáveis relacionadas aos perfis dos clientes (como idade, sexo, peso, altura e renda anual), informações cadastrais de cidades, lojas, funcionários e produtos, além de um registro detalhado das vendas realizadas.
 
-## Baixando o tinytex
-library(tinytex)
-tinytex::install_tinytex()
-```
-
-# Objetivo
-
-Esse template foi criado para o alocado conseguir observar como ficaria sua análise o arquivo principal. É daqui que o gerente de projetos irá copiar a análise e inserir no documento principal que gerará o relatório estatístico.
+As análises e visualizações apresentadas neste relatório foram desenvolvidas utilizando o software RStudio (versão 4.4.3).
 
 # Análises
 
-## Análise 3
+## Análise 3: Relação entre a renda anual e o ticket médio
 
-## Análise 4
+O intuito desta análise é entender se existe relação entre a renda anual do cliente e o seu ticket médio (valor médio gasto por compra) nas lojas. Ambas as características tratam-se de variáveis quantitativas contínuas e foram analisadas em reais, considerando a cotação estabelecida.
+
+Para verificar se, à medida que a renda aumenta, o ticket médio também aumenta, as seguintes hipóteses foram testadas:
+```{=latex}
+\hipoteses{Não existe correlação entre a renda anual e o ticket médio ($\rho = 0$)}{Existe correlação entre a renda anual e o ticket médio ($\rho \neq 0$)}
+``` 
 
 ```{r}
-#| label: fig-
-#| fig-cap: "Gráfico "
+#| label: fig-renda_ticket
+#| fig-cap: "Relação entre a renda anual e o ticket médio dos clientes."
+#| echo: false
+#| warning: false
+#| message: false
 
-
-
+knitr::include_graphics("renda-ticket.pdf")
 ```
 
+Avaliando o comportamento conjunto no gráfico de dispersão, percebe-se por meio da @fig-renda_ticket uma tendência de crescimento simultâneo, indicando que clientes com maiores rendas tendem a realizar compras de maior valor.
 
-::: {#quad- layout-align="center" quad-pos="H"}
+Para confirmar essa observação, foi aplicado o teste de correlação de Spearman. 
+
 ```{=latex}
-
-
-
-```
-
-Medidas resumo da 
-:::
-
-
-
-::: {#tbl-modalidades layout-align="center" tbl-pos="H"}
-```{=latex}
-
-
+\begin{tabular}{lrr}
+\toprule
+\textbf{Variáveis} & \textbf{P-valor} & \textbf{Decisão do teste} \\
+\midrule
+Renda anual e ticket médio & <0,001 & Rejeita $H_0$ \\
+\bottomrule
+\end{tabular}
 ```
 
 
-:::
+Conforme detalhado, o p-valor obtido foi inferior a 0,001, sendo menor que o nível de significância de 5% adotado. Portanto, rejeita-se a hipótese nula, concluindo-se que existe uma correlação estatisticamente significativa entre as variáveis. A estimativa do teste revelou uma correlação positiva e moderada ($\rho = 0,52$), o que responde afirmativamente ao questionamento inicial: à medida que a renda anual do cliente aumenta, o seu ticket médio também tende a aumentar.
 
+# Conclusão
 
+Por meio do teste de correlação de Spearman, constatou-se a existência de uma associação positiva, moderada e estatisticamente significativa ($p$-valor < 0,001) ao nível de significância de 5%. Esse resultado estatístico evidencia de forma clara que, à medida que a renda anual do cliente aumenta, o seu ticket médio de compra nas unidades da holding também tende a aumentar. 
 
-
-$\ref{fig-}$
-
-[@tbl-]
-
-
-[**Quadro** @quad-]
-
-
-
-
-
+Dessa forma, os achados fornecem a Hermes um importante subsídio comercial sobre o comportamento de consumo de sua base, indicando que estratégias voltadas para o público de maior poder aquisitivo possuem um potencial direto de elevar o faturamento médio por transação nas cidades-estado.
