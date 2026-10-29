@@ -56,7 +56,7 @@ analise_renda_ticket <- hermes_completo |>
   mutate(Valor_Compra_Reais = (Quantidade * PrecoUnitario_drac) * 4.75,
          Renda_Anual_Reais = Renda_Anual_dracmas * 4.75) |>
   group_by(ClienteID, Renda_Anual_Reais) |>
-  summarise(Ticket_Medio_Reais = mean(Valor_Compra_Reais, na.rm = TRUE),b.groups = "drop")
+  summarise(Ticket_Medio_Reais = mean(Valor_Compra_Reais, na.rm = TRUE), .groups = "drop")
 
 # Com base nos conhecimentos de métodos 2, vou fazer um teste de correlação de 
 # Spearman.
@@ -76,7 +76,6 @@ print(teste_correlacao)
 grafico_renda_ticket = ggplot(analise_renda_ticket, aes(x = Renda_Anual_Reais, y = Ticket_Medio_Reais)) +
   geom_point(colour = "#A11D21", alpha = 0.5, size = 2) + 
   labs(
-    title = "Figura 1: Dispersão da renda anual pelo ticket médio",
     x = "Renda Anual (R$)",
     y = "Ticket Médio (R$)"
   ) +

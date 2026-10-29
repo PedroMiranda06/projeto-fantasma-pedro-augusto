@@ -14,7 +14,7 @@ O seguinte projeto tem como objetivo realizar análises estatísticas para compr
 
 Os dados foram fornecidos pelo cliente, abrangendo informações documentadas de diversas lojas espalhadas por cidades-estado da Grécia Antiga (Atenas, Esparta, Corinto, Tebas, Delfos e Micenas). O banco de dados contempla variáveis relacionadas aos perfis dos clientes (como idade, sexo, peso, altura e renda anual), informações cadastrais de cidades, lojas, funcionários e produtos, além de um registro detalhado das vendas realizadas.
 
-As análises e visualizações apresentadas neste relatório foram desenvolvidas utilizando o software RStudio (versão 4.4.3).
+As análises e visualizações apresentadas neste relatório foram desenvolvidas utilizando o software RStudio (versão 2024.12.1+563).
 
 # Análises
 
