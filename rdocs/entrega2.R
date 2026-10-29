@@ -63,7 +63,7 @@ analise_renda_ticket <- hermes_completo |>
 
 teste_correlacao <- cor.test(analise_renda_ticket$Renda_Anual_Reais, 
                              analise_renda_ticket$Ticket_Medio_Reais,
-                             method = "spearman")
+                             method = "pearson")
 print(teste_correlacao)
 
 # Ave maria esse p-valor é tão pequeno que o R até buga.
@@ -75,8 +75,8 @@ print(teste_correlacao)
 # Criar o gráfico de dispersão (Renda vs Ticket Médio)
 grafico_renda_ticket = ggplot(analise_renda_ticket, aes(x = Renda_Anual_Reais, y = Ticket_Medio_Reais)) +
   geom_point(colour = "#A11D21", alpha = 0.5, size = 2) + 
-  geom_smooth(method = "lm", colour = "black", linewidth = 0.8, se = FALSE) + 
   labs(
+    title = "Figura 1: Dispersão da renda anual pelo ticket médio",
     x = "Renda Anual (R$)",
     y = "Ticket Médio (R$)"
   ) +

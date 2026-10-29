@@ -1,6 +1,6 @@
 ---
 # Nome do arquivo PDF gerado na pasta resultado
-output-file: "Pedro Augusto Soares de Miranda - análise 3 e 4"
+output-file: "Pedro Augusto Soares de Miranda - entrega parcial 2"
 ---
 
 ```{r setup}
@@ -20,7 +20,7 @@ As análises e visualizações apresentadas neste relatório foram desenvolvidas
 
 ## Análise 3: Relação entre a renda anual e o ticket médio
 
-O intuito desta análise é entender se existe relação entre a renda anual do cliente e o seu ticket médio (valor médio gasto por compra) nas lojas. Ambas as características tratam-se de variáveis quantitativas contínuas e foram analisadas em reais, considerando a cotação estabelecida.
+O intuito desta análise é entender se existe relação entre a renda anual do cliente e o seu ticket médio (valor médio gasto por compra) nas lojas. Ambas as características tratam-se de variáveis quantitativas contínuas e foram analisadas em reais, considerando a cotação estabelecida (1 Dracma = R$ 4,75).
 
 Para verificar se, à medida que a renda aumenta, o ticket médio também aumenta, as seguintes hipóteses foram testadas:
 ```{=latex}
