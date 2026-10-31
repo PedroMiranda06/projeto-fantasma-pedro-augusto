@@ -16,7 +16,7 @@ Para a condução desta análise, foram consideradas primariamente duas variáve
 
 # Análise
 
-Como etapa preliminar à inferência, foram avaliados os pressupostos estatísticos: o teste de normalidade de Shapiro-Wilk indicou que os dados não seguem uma distribuição normal ($p$-valor < 0,05), enquanto o teste de Bartlett confirmou a homogeneidade das variâncias entre as lojas ($p$-valor > 0,05). Devido à violação da normalidade, optou-se pela aplicação do teste não-paramétrico de Kruskal-Wallis ao nível de significância de 5%.
+Para contextualizar os dados da idade dos clientes da região de Atenas, o quadro a seguir apresenta as estatísticas descritivas que detalham o comportamento e a dispersão das idades dos clientes em cada uma das lojas da franquia na região.
 
 ```{r}
 #| label: tbl-resumo_idade
@@ -29,7 +29,9 @@ library(knitr)
 kable(tabela_resumo_idade, format = "markdown", digits = 2)
 ```
 
-Avaliando o comportamento gráfico por meio da \ref{fig-idade_lojas_atenas}, percebe-se visualmente a distribuição e a dispersão das idades em cada unidade comercial.
+Observando o [@tbl-resumo_idade], nota-se que as idades médias dos frequentadores mantêm-se em patamares bastante próximos entre as unidades, variando de 44,70 anos (Correio de Hermes) até 46,29 anos (Rota Olímpica). Os coeficientes de variação (CV), em torno de 15%, apontam uma dispersão homogênea e controlada do público ao redor da média em todas as lojas.
+
+Avaliando esse comportamento de forma visual por meio da \ref{fig-idade_lojas_atenas} a seguir, percebe-se a distribuição e a simetria dos quartis etários em cada unidade comercial.
 
 ```{r}
 #| label: fig-idade_lojas_atenas
@@ -41,7 +43,8 @@ Avaliando o comportamento gráfico por meio da \ref{fig-idade_lojas_atenas}, per
 knitr::include_graphics("idade-lojas-atenas.pdf")
 ```
 
-Para confirmar estatisticamente se há diferença entre as idades das lojas, foram formuladas as seguintes hipóteses:
+Para confirmar se as diferenças observadas entre as lojas possuem sustentação estatística, procedeu-se com a análise inferencial. Como etapa preliminar, foram verificados os pressupostos: o teste de normalidade de Shapiro-Wilk indicou que os dados não seguem uma distribuição normal ($p-valor$ < 0,05), enquanto o teste de Bartlett confirmou a homogeneidade das variâncias entre as lojas ($p-valor$ > 0,05). 
+Devido à violação da normalidade, optou-se pela aplicação do teste não-paramétrico de Kruskal-Wallis ao nível de significância de 5%, cujas hipóteses são:
 
 ::: {#quad-hipoteses_kruskal layout-align="center" quad-pos="H"}
 
