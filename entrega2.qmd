@@ -10,26 +10,58 @@ source("rdocs/entrega2.R")
 
 # Objetivo do projeto
 
-O seguinte projeto tem como objetivo realizar análises estatísticas para compreender o perfil dos clientes e o comportamento de vendas das lojas da holding Hermes Empório Ltda, de propriedade de Hermes, Deus do comércio, dos viajantes e dos mensageiros. Serão conduzidas análises descritivas e de correlação para avaliar a evolução temporal da receita média das lojas, a relação entre a renda anual e o ticket médio dos clientes, o perfil etário dos consumidores por loja na cidade-estado de Atenas, e a identificação dos produtos mais vendidos nas lojas de maior receita em um ano específico. Todas as análises inferenciais consideraram um nível de significância de 5%.
+O intuito desta análise é investigar se existe relação entre a renda anual do cliente e o seu ticket médio nas lojas da franquia. Para tanto, considerou-se uma amostra contendo os dados de 1.200 clientes únicos registrados no banco de dados. Ambas as características consistem em variáveis quantitativas contínuas e foram analisadas em Reais, utilizando-se a conversão cambial fixa estipulada pelo cliente (1 dracma = R$ 4,75)
 
-Os dados foram fornecidos pelo cliente, abrangendo informações documentadas de diversas lojas espalhadas por cidades-estado da Grécia Antiga (Atenas, Esparta, Corinto, Tebas, Delfos e Micenas). O banco de dados contempla variáveis relacionadas aos perfis dos clientes (como idade, sexo, peso, altura e renda anual), informações cadastrais de cidades, lojas, funcionários e produtos, além de um registro detalhado das vendas realizadas.
+O ticket médio de cada cliente foi calculado obtendo-se a média aritmética do valor total de todas as suas compras registradas na série histórica. Todas as análises inferenciais a seguir foram avaliadas adotando um nível de significância de 5%.
 
 As análises e visualizações apresentadas neste relatório foram desenvolvidas utilizando o software RStudio (versão 2024.12.1+563).
 
-# Análises
+# Análise
+Para a análise do perfil financeiro e de consumo da amostra, apresentamos os quadros a seguir, que revelam as estatísticas descritivas das variáveis de interesse.
 
-## Análise 3: Relação entre a renda anual e o ticket médio
+::: {#quad-resumo_renda layout-align="center" quad-pos="H"}
 
-O intuito desta análise é entender se existe relação entre a renda anual do cliente e o seu ticket médio (valor médio gasto por compra) nas lojas. Ambas as características tratam-se de variáveis quantitativas contínuas e foram analisadas em reais, considerando a cotação estabelecida (1 Dracma = R$ 4,75).
+\begin{tabular}{lr}
+\toprule
+\textbf{Estatística} & \textbf{Valor (R\$)} \\
+\midrule
+Média & 15.168,24 \\
+Desvio Padrão & 4.121,42 \\
+Mínimo & 2.909,09 \\
+$1^\circ$ Quartil & 12.308,15 \\
+Mediana & 15.124,57 \\
+$3^\circ$ Quartil & 17.833,34 \\
+Máximo & 33.659,17 \\
+CV (\%) & 27,17 \\
+\bottomrule
+\end{tabular}
+Medidas resumo da renda anual dos clientes
+:::
 
-Para verificar se, à medida que a renda aumenta, o ticket médio também aumenta, as seguintes hipóteses foram testadas:
-```{=latex}
-\hipoteses{Não existe correlação entre a renda anual e o ticket médio ($\rho = 0$)}{Existe correlação entre a renda anual e o ticket médio ($\rho \neq 0$)}
-``` 
+::: {#quad-resumo_ticket layout-align="center" quad-pos="H"}
+
+\begin{tabular}{lr}
+\toprule
+\textbf{Estatística} & \textbf{Valor (R\$)} \\
+\midrule
+Média & 2.410,15 \\
+Desvio Padrão & 886,26 \\
+Mínimo & 561,36 \\
+$1^\circ$ Quartil & 1.758,06 \\
+Mediana & 2.323,30 \\
+$3^\circ$ Quartil & 2.955,26 \\
+Máximo & 6.042,91 \\
+CV (\%) & 36,77 \\
+\bottomrule
+\end{tabular}
+Medidas resumo do ticket médio dos clientes
+:::
+
+Observando o [@quad-resumo_renda] e o [@quad-resumo_ticket], nota-se que 50% dos clientes analisados concentram uma renda anual de até R\$ 15.124,57, apresentando um ticket médio mediano de R\$ 2.323,30. É interessante notar que, ao avaliarmos as dispersões relativas por meio do Coeficiente de Variação (CV), o ticket médio apresenta uma variabilidade maior (36,77%) do que a renda anual (27,17%), sugerindo que os padrões de gastos por compra variam de forma mais heterogênea do que o padrão de recebimentos anuais.
 
 ```{r}
-#| label: fig-renda_ticket
-#| fig-cap: "Relação entre a renda anual e o ticket médio dos clientes."
+#| label: fig-renda-ticket
+#| fig-cap: "Dispersão da renda anual pelo ticket médio dos clientes."
 #| echo: false
 #| warning: false
 #| message: false
@@ -37,11 +69,16 @@ Para verificar se, à medida que a renda aumenta, o ticket médio também aument
 knitr::include_graphics("renda-ticket.pdf")
 ```
 
-Avaliando o comportamento conjunto no gráfico de dispersão, percebe-se por meio da @fig-renda_ticket uma tendência de crescimento simultâneo, indicando que clientes com maiores rendas tendem a realizar compras de maior valor.
+Avaliando o comportamento conjunto por meio da \ref{fig-renda-ticket}, percebe-se visualmente que os pontos formam um agrupamento de tendência crescente diagonal, indicando que clientes com maiores rendas anuais tendem a realizar compras de valores médios mais altos.
 
-Para confirmar essa observação, foi aplicado o teste de correlação de Spearman. 
+Para confirmar essa observação linear, foram testadas as seguintes hipóteses:
 
 ```{=latex}
+\hipoteses{Não existe correlação entre a renda anual e o ticket médio ($r = 0$)}{Existe correlação entre a renda anual e o ticket médio ($r \neq 0$)}
+``` 
+
+::: {#quad-teste_correlacao layout-align="center" quad-pos="H"}
+
 \begin{tabular}{lrr}
 \toprule
 \textbf{Variáveis} & \textbf{P-valor} & \textbf{Decisão do teste} \\
@@ -49,13 +86,14 @@ Para confirmar essa observação, foi aplicado o teste de correlação de Spearm
 Renda anual e ticket médio & <0,001 & Rejeita $H_0$ \\
 \bottomrule
 \end{tabular}
-```
+P-valor do teste de correlação de Pearson entre a renda anual e o ticket médio
+:::
 
-
-Conforme detalhado, o p-valor obtido foi inferior a 0,001, sendo menor que o nível de significância de 5% adotado. Portanto, rejeita-se a hipótese nula, concluindo-se que existe uma correlação estatisticamente significativa entre as variáveis. A estimativa do teste revelou uma correlação positiva e moderada ($\rho = 0,52$), o que responde afirmativamente ao questionamento inicial: à medida que a renda anual do cliente aumenta, o seu ticket médio também tende a aumentar.
+Conforme detalhado no [@quad-teste_correlacao], o teste de correlação de Pearson resultou em um p-valor inferior a 0,001. Como esse valor é estritamente menor que o nível de significância de 5% adotado, rejeita-se a hipótese nula, comprovando-se a existência de uma relação linear estatisticamente significativa. Adicionalmente, a estimativa do coeficiente revelou um valor de $r = 0,54$, classificando a relação como uma correlação linear positiva e moderada.
 
 # Conclusão
 
-Por meio do teste de correlação de Spearman, constatou-se a existência de uma associação positiva, moderada e estatisticamente significativa ($p$-valor < 0,001) ao nível de significância de 5%. Esse resultado estatístico evidencia de forma clara que, à medida que a renda anual do cliente aumenta, o seu ticket médio de compra nas unidades da holding também tende a aumentar. 
+Por meio do teste de correlação de Pearson, constatou-se a existência de uma associação positiva, moderada e estatisticamente significativa ($p-valor < 0,001$; $r = 0,54$) ao nível de significância de 5%. A visualização das dispersões, aliada aos quadros resumo, indicou também que a volatilidade dos gastos (CV de 36,77%) se sobressai frente à dispersão da renda (CV de 27,17%). No geral, os resultados evidenciam que, à medida que a renda anual do cliente aumenta, o seu ticket médio de compra nas unidades da holding também apresenta uma tendência de aumento equivalente.
 
-Dessa forma, os achados fornecem a Hermes um importante subsídio comercial sobre o comportamento de consumo de sua base, indicando que estratégias voltadas para o público de maior poder aquisitivo possuem um potencial direto de elevar o faturamento médio por transação nas cidades-estado.
+Dessa forma, os achados fornecem ao cliente Hermes um importante subsídio comercial sobre o comportamento de consumo de sua base, indicando que estratégias voltadas para o público de maior poder aquisitivo possuem um potencial direto de elevar o faturamento médio por transação nas cidades-estado.
+

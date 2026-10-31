@@ -1,6 +1,6 @@
 ---
 # Nome do arquivo PDF gerado na pasta resultado
-output-file: "Pedro Augusto Soares de Miranda - análise 1 e 2"
+output-file: "Pedro Augusto Soares de Miranda - entrega parcial 1"
 ---
 
 ```{r setup}
@@ -10,30 +10,68 @@ source("rdocs/entrega1.R")
 
 # Objetivo do Projeto
 
-O seguinte projeto tem como objetivo entender como se comportaram as receitas médias, em reais, das lojas do cliente, nos últimos 10 anos do calendário local (1180 - 1189). Foram feitas análises da receita total da franquia (receita de todas as lojas juntas), e as receitas individuais de cada uma das lojas separadamente. A base de dados foi a tabela "hermes_emporio_ajustado.xlsx" fornecida pelo próprio cliente. As análises foram feitas usando o software RStudio.
+O seguinte projeto tem como objetivo entender como se comportaram as receitas médias, em reais, das lojas do cliente, nos últimos 10 anos do calendário local (1180 - 1189 da Era Heroica). O objetivo primário é compreender se ocorreu um cenário de expansão ou retração na quantidade de receita média produzida ao longo do tempo.
+
+Foram feitas análises da receita total da franquia (receita de todas as lojas juntas), e das receitas individuais de cada uma das lojas separadamente. A base de dados principal foi o arquivo "hermes_emporio_ajustado.xlsx" fornecido pelo próprio cliente. A variável de faturamento foi analisada em Reais, utilizando a taxa de conversão cambial preestabelecida de 1 dracma para R$ 4,75. As análises e visualizações foram desenvolvidas utilizando o software RStudio.
+
+As análises e visualizações apresentadas neste relatório foram desenvolvidas utilizando o software RStudio (versão 2024.12.1+563).
 
 # Análises
 
-## Análise 1: Evolução da receita média da franquia entre os anos de 1180 e 1189
+## Análise 1: Evolução da receita média da franquia (1180 a 1189)
 
-Avaliando a evolução temporal da receita média geral da franquia, percebe-se por meio da @fig-receita_conjunta que os valores flutuaram ao longo da década analisada. Observa-se que a receita média iniciou o período no ano 1180 com aproximadamente R\$ 2.300, apresentando uma elevação logo no ano seguinte. Em seguida, manteve-se em um patamar relativamente estável, flutuando em torno de R\$ 2.400 até sofrer uma retração acentuada por volta do ano 1186, atingindo o menor patamar da série histórica. Posteriormente, houve uma recuperação expressiva e abrupta nos anos finais, culminando nos maiores patamares de receita média ao final do período no ano 1189.
+Para iniciar a investigação sobre o desempenho financeiro, o quadro a seguir apresenta as estatísticas descritivas que sumarizam o comportamento do faturamento médio anual da rede como um todo durante a década analisada.
+
+::: {#quad-resumo_receita layout-align="center" quad-pos="H"}
+
+\begin{tabular}{lr}
+\toprule
+\textbf{Estatística} & \textbf{Valor (R\$)} \\
+\midrule
+Média & 2.417,54 \\
+Desvio Padrão & 99,18 \\
+Mínimo & 2.264,05 \\
+$1^\circ$ Quartil & 2.397,67 \\
+Mediana & 2.414,41 \\
+$3^\circ$ Quartil & 2.423,36 \\
+Máximo & 2.584,60 \\
+CV (\%) & 4,10 \\
+\bottomrule
+\end{tabular}
+Medidas resumo da receita média geral da franquia
+:::
+
+Observando o [@quad-resumo_receita], nota-se que a receita média geral estabeleceu-se em torno de R$ 2.417,54 ao longo do período. O baixo Coeficiente de Variação (4,10%) indica que, em termos consolidados, as flutuações anuais no faturamento da rede foram relativamente contidas.
+
+Avaliando a evolução temporal desse indicador, percebe-se por meio da \ref{fig-receita_conjunta} que os valores flutuaram ao longo da década analisada. Observa-se que a receita média iniciou o período no ano 1180 com aproximadamente R\$ 2.300, apresentando uma elevação logo no ano seguinte. Em seguida, manteve-se em um patamar relativamente estável, flutuando em torno de R\$ 2.400 até sofrer uma retração acentuada por volta do ano 1186, atingindo o menor patamar da série histórica. Posteriormente, houve uma recuperação expressiva e abrupta nos anos finais, culminando nos maiores patamares de receita média ao final do período no ano 1189.
 
 ```{r}
 #| label: fig-receita_conjunta
-#| fig-cap: "Evolução da receita média geral de todas as lojas (1180–1189). "
+#| fig-cap: "Evolução da receita média geral de todas as lojas (1180–1189)."
+#| echo: false
+#| warning: false
+#| message: false
 
-grafico_conjunto
-
+knitr::include_graphics("receita-conjunta.pdf")
 ```
+
 
 ## Análise 2: Evolução individual da receita média por loja
 
-Em complementação à análise global, a @fig-receita_individuais detalha a trajetória da receita média para cada estabelecimento da franquia de forma desagregada ao longo dos anos da Era Heroica. Nota-se que o comportamento individual varia consideravelmente entre as lojas: enquanto alguns estabelecimentos demonstram oscilações cíclicas acentuadas com picos expressivos em determinados anos, outros mantêm uma trajetória mais estável. Essa desagregação permite identificar quais unidades sustentaram o crescimento observado no final do período e quais apresentaram maior volatilidade em suas receitas.
+Em complementação à análise global, a \ref{fig-receita_individuais} detalha a trajetória da receita média para cada estabelecimento da franquia de forma desagregada ao longo dos anos da Era Heroica.
+
+Nota-se que o comportamento individual varia consideravelmente entre as lojas: enquanto alguns estabelecimentos demonstram oscilações cíclicas acentuadas com picos expressivos em determinados anos, outros mantêm uma trajetória mais estável. Essa desagregação permite identificar quais unidades sustentaram o crescimento observado no final do período e quais apresentaram maior volatilidade em suas receitas.
 
 ```{r}
 #| label: fig-receita_individuais
 #| fig-cap: "Evolução da receita média individual por loja (1180–1189)."
 
 grafico_individuais
-
 ```
+
+
+# Conclusão
+
+A avaliação da receita média das lojas ao longo dos dez anos da Era Heroica revela um cenário claro de expansão e fortalecimento financeiro da franquia ao término do período. Apesar da forte retração geral observada no ano 1186, a rede demonstrou notável capacidade de recuperação, encerrando a década de avaliação em seus maiores níveis históricos de faturamento (acima de R$ 2.500).
+
+Além disso, a análise desagregada comprovou que a evolução do faturamento consolidado resulta de desempenhos altamente heterogêneos entre as lojas. Dessa forma, os resultados fornecem a Hermes insumos estratégicos para mitigar futuras quedas, permitindo que a holding foque na replicação das melhores práticas comerciais adotadas pelas unidades que impulsionaram a forte recuperação registrada nos últimos anos.
