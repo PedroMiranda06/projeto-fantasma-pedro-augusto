@@ -51,6 +51,7 @@ hermes_completo <- vendas |>
 analise_idade = hermes_completo |>
   filter(NomeCidade == "Atenas") |>
   group_by(NomeLoja) |>
+  distinct(ClienteID, LojaID, .keep_all = TRUE) |>
   summarise(idade_media = mean(Idade, na.rm = TRUE), .groups = "drop")
 #
 # Como foi requisitado uma análise dos perfis dos clientes, farei um gráfico de
