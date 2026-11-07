@@ -95,8 +95,8 @@ print(tabela_resumo_idade)
 # 1. Teste de Normalidade de Shapiro-Wilk para a idade
 shapiro.test(base_atenas$Idade)
 
-# 2. Teste de Homogeneidade de Variâncias (Bartlett) entre as lojas
-bartlett.test(Idade ~ NomeLoja, data = base_atenas)
+# 2. Teste de Homogeneidade de Variâncias (Fligner) entre as lojas
+fligner.test(Idade ~ NomeLoja, data = base_atenas)
 
 # 3. Como a normalidade do teste de Shapiro-Wilk falhou, faremos um teste de 
 # Kruskal-Wallis entre as lojas

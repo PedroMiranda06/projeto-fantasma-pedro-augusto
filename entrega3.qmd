@@ -10,11 +10,23 @@ source("rdocs/entrega3.R")
 
 # Perfil da idade dos clientes de Atenas.
 
-O intuito desta análise é entender melhor o perfil das idades dos clientes nas diferentes lojas da cidade-estado de Atenas, identificando as características e comparando se existem diferenças significativas na distribuição etária entre os estabelecimentos. Para isso, os dados fornecidos pelo banco de dados do cliente foram filtrados para a localidade de Atenas.
+O intuito desta análise é investigar o perfil etário dos clientes nas diferentes lojas da cidade-estado de Atenas, buscando identificar características demográficas e verificar a existência de diferenças estatisticamente significativas entre os estabelecimentos. Para a condução deste estudo exploratório, foram extraídas da base de dados duas variáveis principais: a idade dos clientes (variável quantitativa, expressa em anos) e a identificação da loja (variável qualitativa nominal, representativa das unidades comerciais de Atenas). A amostra final considerou o mapeamento de clientes únicos por estabelecimento, evitando possíveis distorções decorrentes da contabilização repetida de um mesmo consumidor em função da frequência de suas compras.
 
-Para a condução desta análise, foram consideradas primariamente duas variáveis do banco de dados: a **idade dos clientes** (medida em anos, tratando-se de uma variável quantitativa) e a **identificação da loja** (variável qualitativa nominal que especifica as unidades comerciais pertencentes à cidade-estado de Atenas). A união dessas informações permite mapear e contrastar o perfil demográfico que frequenta cada estabelecimento da rede na região.
+As análises e visualizações apresentadas neste relatório foram desenvolvidas utilizando o software RStudio (versão 2024.12.1+563).
 
-Para contextualizar os dados da idade dos clientes da região de Atenas, o quadro a seguir apresenta as estatísticas descritivas que detalham o comportamento e a dispersão das idades dos clientes em cada uma das lojas da franquia na região.
+Como etapa preliminar da análise inferencial, foram avaliados os pressupostos relacionados à distribuição dos dados e à dispersão das amostras. O teste de normalidade de Shapiro-Wilk apresentou um $p-valor < 0,001$, indicando evidências estatísticas de afastamento da distribuição normal. Em seguida, utilizou-se o teste de Fligner-Killeen para avaliar a homogeneidade das dispersões, cujo resultado ($p-valor = 0,95$) não forneceu evidências estatísticas de diferenças significativas de dispersão entre as lojas. Diante da ausência de normalidade indicada pelo teste de Shapiro-Wilk, optou-se pela utilização do teste não paramétrico de Kruskal-Wallis para comparar as distribuições etárias dos estabelecimentos. Ao nível de significância de 5%, o teste apresentou um $p-valor < 0,001$, permitindo rejeitar a hipótese nula de igualdade entre as distribuições. Dessa forma, existem evidências estatísticas de que o perfil etário dos clientes difere entre pelo menos duas das lojas analisadas, embora o resultado global não permita identificar, isoladamente, quais estabelecimentos apresentam diferenças entre si.
+
+Para detalhar o panorama identificado pelos testes de hipótese, apresentam-se, a seguir, as visualizações gráficas e os quadros estatísticos, que permitem comparar as características da distribuição etária dos clientes em cada unidade comercial.
+
+```{r}
+#| label: fig-idade_lojas_atenas
+#| fig-cap: "Perfil de idade dos clientes por loja na cidade-estado de Atenas."
+#| echo: false
+#| warning: false
+#| message: false
+
+knitr::include_graphics("idade-lojas-atenas.pdf")
+```
 
 ```{r}
 #| label: tbl-resumo_idade
@@ -27,36 +39,10 @@ library(knitr)
 kable(tabela_resumo_idade, format = "markdown", digits = 2)
 ```
 
-Observando o [@tbl-resumo_idade], nota-se que as idades médias dos frequentadores mantêm-se em patamares bastante próximos entre as unidades, variando de 44,70 anos (Correio de Hermes) até 46,29 anos (Rota Olímpica). Os coeficientes de variação (CV), em torno de 15%, apontam uma dispersão homogênea e controlada do público ao redor da média em todas as lojas.
+A análise visual do boxplot, apresentado na \ref{fig-idade_lojas_atenas}, permite observar semelhanças nas distribuições etárias das quatro lojas, especialmente em relação à dispersão dos valores centrais, representada pela amplitude das caixas interquartílicas. As medianas encontram-se próximas, variando entre 44 e 46 anos, enquanto as amplitudes interquartílicas variam de 9 a 10 anos, evidenciando uma dispersão central bastante semelhante entre os estabelecimentos. Na Rota Olímpica, por exemplo, o primeiro e o terceiro quartis indicam que os 50% centrais dos clientes possuem idades entre 41 e 51 anos, apresentando a maior mediana (46 anos) e a maior média entre as unidades (46,29 anos). Por outro lado, o Guia dos Viajantes apresenta a menor mediana (44 anos), enquanto o Correio de Hermes registra a menor média (44,70 anos). Observam-se também valores atípicos nas extremidades das distribuições, especialmente entre as idades mais elevadas, característica presente nas quatro lojas. Esses pontos indicam a existência de clientes com idades mais distantes da concentração central das respectivas unidades, sem que isso represente, por si só, uma diferença estatisticamente significativa entre os estabelecimentos.
 
-Avaliando esse comportamento de forma visual por meio da \ref{fig-idade_lojas_atenas} a seguir, percebe-se a distribuição e a simetria dos quartis etários em cada unidade comercial.
+No que se refere aos resultados apresentados na \ref{tbl-resumo_idade}, observa-se que as médias das idades dos clientes são relativamente próximas entre as unidades, variando de 44,70 anos, no Correio de Hermes, a 46,29 anos, na Rota Olímpica. Os desvios padrão também apresentam valores bastante semelhantes, situando-se entre 6,75 e 6,87 anos. Além disso, os coeficientes de variação, compreendidos entre 14,85% e 15,14%, indicam que a dispersão relativa das idades é praticamente equivalente entre os estabelecimentos. Portanto, embora existam pequenas diferenças nos valores absolutos das medidas de tendência central, as lojas apresentam níveis semelhantes de variabilidade etária em relação às respectivas médias.
 
-```{r}
-#| label: fig-idade_lojas_atenas
-#| fig-cap: "Boxplot da idade dos clientes por loja na cidade-estado de Atenas."
-#| echo: false
-#| warning: false
-#| message: false
+Em conclusão, a análise da base de dados, considerando clientes únicos por estabelecimento, permitiu identificar características e diferenças no perfil etário dos consumidores das lojas da cidade-estado de Atenas. As medidas descritivas apontam para uma clientela ligeiramente mais velha na Rota Olímpica, que apresenta a maior média (46,29 anos) e a maior mediana (46 anos) entre as unidades analisadas. Em contrapartida, o Guia dos Viajantes registra a menor mediana (44 anos), enquanto o Correio de Hermes apresenta a menor média (44,70 anos). Embora essas diferenças sejam relativamente pequenas em termos absolutos, o teste de Kruskal-Wallis identificou diferenças estatisticamente significativas entre as distribuições etárias das lojas ($p-valor < 0,001$). Esse resultado evidencia que o perfil etário dos consumidores não apresenta uma distribuição estatisticamente equivalente em todos os estabelecimentos, embora não permita determinar especificamente quais unidades diferem entre si. Dessa maneira, os resultados oferecem à Hermes informações relevantes para compreender a composição demográfica de seus consumidores, podendo subsidiar o planejamento de estratégias comerciais que considerem as características observadas em cada unidade.
 
-knitr::include_graphics("idade-lojas-atenas.pdf")
-```
-
-Para confirmar se as diferenças observadas entre as lojas possuem sustentação estatística, procedeu-se com a análise inferencial. Como etapa preliminar, foram verificados os pressupostos: o teste de normalidade de Shapiro-Wilk indicou que os dados não seguem uma distribuição normal ($p-valor$ \< 0,05), enquanto o teste de Bartlett confirmou a homogeneidade das variâncias entre as lojas ($p-valor$ \> 0,05). Devido à violação da normalidade, optou-se pela aplicação do teste não-paramétrico de Kruskal-Wallis ao nível de significância de 5%, cujas hipóteses são:
-
-\hipoteses{As distribuições das idades dos clientes são iguais entre as lojas}{Pelo menos uma loja apresenta distribuição de idade diferente}
-
-::: {#quad-teste_kruskal layout-align="center" quad-pos="H"}
-\begin{tabular}{lrr}
-\toprule
-\textbf{Estatística do Teste} & \textbf{P-valor} & \textbf{Decisão do teste} \\
-\midrule
-Kruskal-Wallis & <0,001 & Rejeita $H_0$ \\
-\bottomrule
-\end{tabular}
-
-P-valor do teste de Kruskal-Wallis para a idade dos clientes por loja
-:::
-
-Conforme detalhado no [@quad-teste_kruskal], o teste de Kruskal-Wallis resultou em um $p-valor$ extremamente baixo ($<0,001$). Sendo inferior ao nível de significância de 5%, rejeita-se a hipótese nula, comprovando-se que existem diferenças estatisticamente significativas nas idades dos clientes entre as diferentes lojas de Atenas.
-
-Por meio do teste de Kruskal-Wallis, constatou-se que a idade dos clientes varia de forma estatisticamente significativa entre as lojas da cidade-estado de Atenas ($p-valor < 0,001$). A análise visual do boxplot e das medidas-resumo detalhou o perfil etário de cada unidade, evidenciando que a carteira de consumidores de Atenas não é homogênea em relação à idade. Esses achados oferecem à Hermes um direcionamento comercial valioso, permitindo que a holding ajuste campanhas de marketing, produtos e abordagens de vendas personalizadas para cada unidade de Atenas, respeitando as particularidades demográficas de público que frequenta cada loja específica.
+Por meio do teste de Kruskal-Wallis, verificou-se a existência de diferenças estatisticamente significativas na distribuição das idades dos clientes entre as lojas da cidade-estado de Atenas ($p-valor < 0,001$). Complementarmente, a análise do boxplot e das medidas-resumo permitiu caracterizar o comportamento das distribuições etárias, evidenciando valores de tendência central próximos e níveis de dispersão relativa bastante semelhantes entre os estabelecimentos. Destaca-se a Rota Olímpica, que apresenta os maiores valores de média e mediana, indicando uma idade central ligeiramente superior em comparação às demais unidades. Em conjunto, esses resultados proporcionam à Hermes uma visão mais detalhada do perfil de seus consumidores, contribuindo para orientar decisões relacionadas às campanhas de marketing, à seleção de produtos e às abordagens de vendas. Assim, a análise fornece subsídios para o planejamento comercial das unidades de Atenas, considerando tanto as semelhanças quanto as particularidades observadas na composição etária de seus respectivos públicos.

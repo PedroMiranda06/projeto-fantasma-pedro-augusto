@@ -8,7 +8,7 @@ output-file: "Pedro Augusto Soares de Miranda - entrega parcial 2"
 source("rdocs/entrega2.R")
 ```
 
-# Objetivo do projeto
+# Relação entre renda anual e ticket médio
 
 O intuito desta análise é investigar se existe relação entre a renda anual do cliente e o seu ticket médio nas lojas da franquia. Para tanto, considerou-se uma amostra contendo os dados de 1.200 clientes únicos registrados no banco de dados. Ambas as características consistem em variáveis quantitativas contínuas e foram analisadas em Reais, utilizando-se a conversão cambial fixa estipulada pelo cliente (1 dracma = R$ 4,75)
 
@@ -16,7 +16,6 @@ O ticket médio de cada cliente foi calculado obtendo-se a média aritmética do
 
 As análises e visualizações apresentadas neste relatório foram desenvolvidas utilizando o software RStudio (versão 2024.12.1+563).
 
-# Análise
 Para a análise do perfil financeiro e de consumo da amostra, apresentamos os quadros a seguir, que revelam as estatísticas descritivas das variáveis de interesse.
 
 ::: {#quad-resumo_renda layout-align="center" quad-pos="H"}
@@ -90,8 +89,6 @@ P-valor do teste de correlação de Pearson entre a renda anual e o ticket médi
 :::
 
 Conforme detalhado no [@quad-teste_correlacao], o teste de correlação de Pearson resultou em um p-valor inferior a 0,001. Como esse valor é estritamente menor que o nível de significância de 5% adotado, rejeita-se a hipótese nula, comprovando-se a existência de uma relação linear estatisticamente significativa. Adicionalmente, a estimativa do coeficiente revelou um valor de $r = 0,54$, classificando a relação como uma correlação linear positiva e moderada.
-
-# Conclusão
 
 Por meio do teste de correlação de Pearson, constatou-se a existência de uma associação positiva, moderada e estatisticamente significativa ($p-valor < 0,001$; $r = 0,54$) ao nível de significância de 5%. A visualização das dispersões, aliada aos quadros resumo, indicou também que a volatilidade dos gastos (CV de 36,77%) se sobressai frente à dispersão da renda (CV de 27,17%). No geral, os resultados evidenciam que, à medida que a renda anual do cliente aumenta, o seu ticket médio de compra nas unidades da holding também apresenta uma tendência de aumento equivalente.
 
