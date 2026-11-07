@@ -30,7 +30,6 @@ source("rdocs/source/packages.R")
 library(readxl)
 library(tidyverse)
 hermes_emporio = read_excel("hermes_emporio_ajustada.xlsx")
-view(hermes_emporio)
 
 clientes = read_excel("hermes_emporio_ajustada.xlsx", sheet = "infos_clientes")
 vendas = read_excel("hermes_emporio_ajustada.xlsx", sheet = "relatorio_vendas")
@@ -46,4 +45,36 @@ hermes_completo <- vendas |>
   left_join(cidades, by = c("CidadeID" = "C1dadeID")) |>
   left_join(produtos, by = c("ProdutoID" = "Pr0dutoID"))
 #
-# 
+# criando uma variável Ano pegando os primeiros dígitos da variável Data
+dados_1185 = hermes_completo |>
+  mutate(Ano = as.numeric(substr(Data, 1, 4))) |>
+  mutate(Receita = Quantidade * PrecoUnitario_drac) |>
+  filter(Ano == 1185)
+#
+# encontrando as top 3 lojas
+top_3_lojas = dados_1185 |>
+  group_by(NomeLoja) |>
+  summarise(ReceitaTotal = sum(Receita, na.rm = TRUE)) |>
+  arrange(desc(ReceitaTotal)) |>
+  slice_head(n = 3) |>
+  pull(NomeLoja) 
+
+# Filtra apenas essas 3 lojas e encontra os Top 3 produtos mais vendidos em cada uma
+resultado_final <- dados_1185 %>%
+  filter(NomeLoja %in% top_3_lojas) %>%
+  group_by(NomeLoja, NomeProduto) %>%
+  summarise(QuantidadeTotal = sum(Quantidade, na.rm = TRUE), .groups = 'drop') %>%
+  arrange(NomeLoja, desc(QuantidadeTotal)) %>%
+  group_by(NomeLoja) %>%
+  slice_head(n = 3)
+
+# gráfico sobre os produtos
+grafico_produtos = ggplot(resultado_final, aes(x = reorder(NomeProduto, QuantidadeTotal), y = QuantidadeTotal, fill = NomeLoja)) +
+  geom_col(position = "dodge", show.legend = FALSE) +
+  facet_wrap(~ NomeLoja, scales = "free_y", ncol = 1) +
+  coord_flip() +
+  labs(x = "Produto",
+       y = "Quantidade Total Vendida") +
+  theme_estat()+
+  scale_x_discrete()
+ggsave(filename = "top_3_produtos.pdf", plot = grafico_produtos, width = 158, height = 93, units = "mm")

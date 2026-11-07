@@ -1,64 +1,43 @@
 ---
 # Nome do arquivo PDF gerado na pasta resultado
-output-file: "Nome do alocado - análise 7 e 8"
+output-file: "Pedro Augusto Soares de Miranda - entrega parcial 4"
 ---
 
 ```{r setup}
-source("rdocs/entrega4.R")
 #| include: false
+source("rdocs/entrega4.R")
 ```
 
-# Objetivo
+# Top 3 produtos mais vendidos nas top 3 lojas mais rentáveis de 1185
 
-Esse template foi criado para o alocado conseguir observar como ficaria sua análise o arquivo principal. É daqui que o gerente de projetos irá copiar a análise e inserir no documento principal que gerará o relatório estatístico.
-
-# Análises
-
-## Análise 7
-
-## Análise 8
+O objetivo dessa análise é investigar quais são os três produtos mais vendidos nas três principais lojas da franquia no ano de 1185. Para alcançar esse objetivo, a investigação foi dividida em duas etapas: primeiramente, foi necessário identificar quais lojas apresentaram o maior faturamento (receita total) no ano de 1185. Em seguida, isolando-se os dados apenas dessas três unidades de maior sucesso, buscou-se identificar quais itens tiveram a maior saída (quantidade vendida) em cada uma delas.
 
 ```{r}
-#| label: fig-
-#| fig-cap: "Gráfico "
+#| label: tbl-top3_lojas
+#| tbl-cap: "Top 3 produtos nas top 3 lojas"
+#| echo: false
+#| warning: false
+#| message: false
 
-
-
+library(knitr)
+kable(resultado_final, format = "markdown", digits = 2)
 ```
 
+```{r}
+#| label: fig-top3_produtos
+#| fig-cap: "Quantidades vendidas: Top 3 produtos por loja"
+#| echo: false
+#| warning: false
+#| message: false
 
-::: {#quad- layout-align="center" quad-pos="H"}
-```{=latex}
-
-
-
+knitr::include_graphics("top_3_produtos.pdf")
 ```
 
-Medidas resumo da 
-:::
+Apesar da simplicidade dos dados da \ref{tbl-top3_lojas}, podemos visualizar essa distribuição muito bem através do \ref{fig-top3_produtos}, facilitando a rápida comparação do volume de saída dos produtos líderes em suas respectivas lojas.
 
+Observando os resultados da \ref{tbl-top3_lojas} e da \ref{fig-top3_produtos}, nota-se como a demanda pelos produtos se comporta nas filiais de maior sucesso. A análise revela que o 'Escudo de Bronze' aparece como líder de vendas na loja Moeda Alada, e aparece como segundo mais vendido na loja Sandálias Aladas.
+Por outro lado, outro item de grande relevância é a 'Estátua de Mármore', presente no top 3 de duas filiais distintas , liderando as saídas na Sandálias Aladas e mantendo alta tração na Trocas Rápidas. O volume de saída entre os produtos campeões de cada filial apresenta variações que devem ser consideradas no planejamento de reposição, evitando rupturas de estoque dos itens mais cruciais para a operação dessas unidades.
 
+Além dos produtos campeões, é possível notar comportamentos diferentes no perfil de vendas de cada loja. Enquanto a Moeda Alada apresenta uma clara discrepância de volume entre o seu produto mais vendido e os subsequentes, a loja Trocas Rápidas possui um volume de saída extremamente equilibrado entre seus três principais itens ('Estátua de Mármore', 'Capa do Viajante' e 'Cajado de Caduceu'). Esse nivelamento sugere que, para a Trocas Rápidas, a atenção à reposição de estoque deve ser distribuída de forma quase igualitária entre os líderes de venda, ao passo que na Moeda Alada o esforço logístico primário deve ser garantir a disponibilidade contínua do Escudo de Bronze.
 
-::: {#tbl-modalidades layout-align="center" tbl-pos="H"}
-```{=latex}
-
-
-```
-
-
-:::
-
-
-
-
-$\ref{fig-}$
-
-[@tbl-]
-
-
-[**Quadro** @quad-]
-
-
-
-
-
+Conclui-se que o desempenho excepcional das três principais lojas da rede no ano de 1185 foi fortemente impulsionado pelo alto volume de vendas de um grupo seleto de produtos. O monitoramento contínuo das preferências dos consumidores nas praças mais rentáveis é fundamental para a saúde financeira do negócio. Os dados levantados oferecem ao cliente um direcionamento claro para otimizar suas compras, direcionar o foco das equipes de vendas e maximizar a rentabilidade dos itens com maior aderência ao público dessas filiais específicas.
