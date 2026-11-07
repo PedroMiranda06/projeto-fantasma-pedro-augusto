@@ -12,6 +12,8 @@ source("rdocs/entrega4.R")
 
 O objetivo dessa análise é investigar quais são os três produtos mais vendidos nas três principais lojas da franquia no ano de 1185. Para alcançar esse objetivo, a investigação foi dividida em duas etapas: primeiramente, foi necessário identificar quais lojas apresentaram o maior faturamento (receita total) no ano de 1185. Em seguida, isolando-se os dados apenas dessas três unidades de maior sucesso, buscou-se identificar quais itens tiveram a maior saída (quantidade vendida) em cada uma delas.
 
+As análises e visualizações apresentadas neste relatório foram desenvolvidas utilizando o software RStudio (versão 2024.12.1+563).
+
 ```{r}
 #| label: tbl-top3_lojas
 #| tbl-cap: "Top 3 produtos nas top 3 lojas"

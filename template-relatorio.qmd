@@ -1,20 +1,290 @@
 ---
-title: "Modelo Projeto - Quarto"
+title: "Análise de Desempenho Comercial: Franquias Hermes Empório"
 
 # Nome do documento PDF gerado
-output-file: titulo do projeto
+output-file: Pedro Augusto Soares de Miranda - Projeto Fantasma
 ---
 
 ```{r}
 #| include: false
 source("rdocs/source/packages.R")
+source("rdocs/entrega1.R") 
+source("rdocs/entrega2.R") 
+source("rdocs/entrega3.R") 
+source("rdocs/entrega4.R") 
 ```
 
 # Introdução
 
+Este relatório técnico apresenta os resultados consolidados da consultoria estatística realizada com o objetivo de analisar o perfil transacional, demográfico e o desempenho financeiro da rede de lojas ao longo de sua série histórica (1180 - 1189). 
+
+Para atender a essa demanda, o projeto foi estruturado com o objetivo de traduzir o vasto volume de dados transacionais e cadastrais da empresa em insights estratégicos. O trabalho está dividido em quatro frentes principais de investigação, que compõem os capítulos deste documento:
+
+**1.** Evolução das Receitas Médias: Uma análise longitudinal que traça o desempenho financeiro médio das lojas entre os anos 1180 e 1189 da Era Heroica, identificando ciclos de expansão e retração do negócio.   
+
+**2.** Relação entre Renda Anual e Ticket Médio: Um estudo inferencial desenhado para validar se o poder aquisitivo dos clientes dita o volume financeiro gasto por transação.   
+
+**3.** Perfil Etário dos Clientes em Atenas: Um aprofundamento demográfico focado em mapear e comparar estatisticamente as idades dos consumidores que frequentam as diferentes lojas da cidade-estado de Atenas.   
+
+**4.** Desempenho de Produtos nas Principais Lojas: Uma análise de ranqueamento, focada no ano de 1185, para identificar os três produtos mais vendidos nas três filiais mais rentáveis da rede, auxiliando no planejamento logístico e de estoque.   
+
+Para a consecução das análises, utilizou-se um banco de dados fornecido pelo próprio cliente, referente aos registros históricos de vendas e cadastros da empresa. A amostra contempla informações essenciais sobre a clientela, incluindo dados demográficos (idade, sexo) e financeiros (renda anual), bem como registros precisos das transações comerciais de todas as filiais (quantidades vendidas, preço unitário, datas de venda).
+
+Por meio destas análises, espera-se fornecer embasamento quantitativo robusto para as tomadas de decisão da diretoria, permitindo a formulação de estratégias de mercado mais direcionadas e eficientes.
+
 # Referencial Teórico
 
+Para a consecução dos objetivos propostos neste relatório, fez-se uso de um conjunto de técnicas de estatística descritiva e inferencial. Esta seção apresenta brevemente os fundamentos teóricos dos métodos aplicados ao longo das análises.
+
+**1. Estatística Descritiva e Medidas Resumo**
+
+A estatística descritiva foi a base para a sumarização inicial dos dados em todos os capítulos do projeto. Utilizou-se medidas de tendência central, como a Média Aritmética e a Mediana, para identificar o comportamento padrão das variáveis contínuas (como receita, ticket médio e idade). Para mensurar a variabilidade e a dispersão dos dados em torno dessas centralidades, empregou-se o Desvio Padrão e o Coeficiente de Variação (CV) — este último sendo fundamental para comparar a dispersão relativa entre variáveis de naturezas distintas, como a renda anual e o ticket médio. Adicionalmente, o uso de separatrizes, especificamente o Primeiro e o Terceiro Quartis, permitiu a construção de boxplots e a compreensão da concentração dos 50% centrais da amostra.
+
+**2. Correlação Linear de Pearson**
+
+Para investigar a associação entre a renda anual dos clientes e o ticket médio, utilizou-se o Coeficiente de Correlação de Pearson ($r$). Este método paramétrico avalia a força e a direção da relação linear entre duas variáveis quantitativas contínuas. O coeficiente varia de -1 a 1, onde valores próximos às extremidades indicam forte correlação (negativa ou positiva, respectivamente), e valores próximos a zero sugerem ausência de correlação linear. A significância estatística dessa correlação foi validada por meio de um teste de hipóteses estipulado a um nível de significância de 5% ($\alpha = 0,05$).
+
+**3. Testes de Hipóteses e Inferência Não Paramétrica**
+
+Na avaliação do perfil etário dos clientes de Atenas, a modelagem exigiu a verificação prévia de pressupostos estatísticos.
+
+- **Teste de Shapiro-Wilk:** Utilizado para testar a normalidade da distribuição das idades. Como o teste indicou o afastamento da normalidade ($p-valor < 0,001$), justificou-se o uso de métodos não paramétricos para as análises subsequentes.  
+
+- **Teste de Fligner-Killeen:** Empregado para avaliar a homocedasticidade, ou seja, a homogeneidade das variâncias (dispersões) entre os grupos (lojas). Este teste é robusto contra desvios de normalidade.
+
+- **Teste de Kruskal-Wallis:** Devido à quebra do pressuposto de normalidade, optou-se por este teste não paramétrico (uma alternativa à ANOVA de um fator) para comparar as distribuições etárias entre as mais de duas lojas em Atenas. Ele verifica se as amostras independentes provêm de populações com a mesma distribuição.
+
+**4. Ferramentas Computacionais**
+
+Todo o tratamento de dados, o cálculo das estatísticas (descritivas e inferenciais) e a geração das visualizações gráficas foram conduzidos utilizando o ambiente de programação RStudio (versão 2024.12.1+563) e a linguagem R.
+
 # Análises
+## Evolução das receitas médias
+
+### Evolução da receita média da franquia (1180 a 1189)
+
+O intuito desta análise é entender como se comportaram as receitas médias, em reais, das lojas do cliente, nos últimos 10 anos do calendário local (1180 - 1189 da Era Heroica). O objetivo primário é compreender se ocorreu um cenário de expansão ou retração na quantidade de receita média produzida ao longo do tempo.
+
+Foram feitas análises da receita total da franquia (receita de todas as lojas juntas), e das receitas individuais de cada uma das lojas separadamente. A base de dados principal foi o arquivo "hermes_emporio_ajustado.xlsx" fornecido pelo próprio cliente. A variável de faturamento foi analisada em Reais, utilizando a taxa de conversão cambial preestabelecida de 1 dracma para R$ 4,75.
+
+Para iniciar a investigação sobre o desempenho financeiro, o quadro a seguir apresenta as estatísticas descritivas que sumarizam o comportamento do faturamento médio anual da rede como um todo durante a década analisada.
+
+::: {#quad-resumo_receita layout-align="center" quad-pos="H"}
+
+\begin{tabular}{lr}
+\toprule
+\textbf{Estatística} & \textbf{Valor (R\$)} \\
+\midrule
+Média & 2.417,54 \\
+Desvio Padrão & 99,18 \\
+Mínimo & 2.264,05 \\
+$1^\circ$ Quartil & 2.397,67 \\
+Mediana & 2.414,41 \\
+$3^\circ$ Quartil & 2.423,36 \\
+Máximo & 2.584,60 \\
+CV (\%) & 4,10 \\
+\bottomrule
+\end{tabular}
+Medidas resumo da receita média geral da franquia
+:::
+
+Observando o Quadro \ref{quad-resumo_receita}, nota-se que a receita média geral estabeleceu-se em torno de R$ 2.417,54 ao longo do período. O baixo Coeficiente de Variação (4,10%) indica que, em termos consolidados, as flutuações anuais no faturamento da rede foram relativamente contidas.
+
+Avaliando a evolução temporal desse indicador, percebe-se por meio da \ref{fig-receita_conjunta} que os valores flutuaram ao longo da década analisada. Observa-se que a receita média iniciou o período no ano 1180 com aproximadamente R\$ 2.300, apresentando uma elevação logo no ano seguinte. Em seguida, manteve-se em um patamar relativamente estável, flutuando em torno de R\$ 2.400 até sofrer uma retração acentuada por volta do ano 1186, atingindo o menor patamar da série histórica. Posteriormente, houve uma recuperação expressiva e abrupta nos anos finais, culminando nos maiores patamares de receita média ao final do período no ano 1189.
+
+```{r}
+#| label: fig-receita_conjunta
+#| fig-cap: "Evolução da receita média geral de todas as lojas (1180–1189)."
+#| echo: false
+#| warning: false
+#| message: false
+
+knitr::include_graphics("receita-conjunta.pdf")
+```
+
+
+### Evolução individual da receita média por loja (1180 a 1189)
+
+Em complementação à análise global, a \ref{fig-receita_individuais} detalha a trajetória da receita média para cada estabelecimento da franquia de forma desagregada ao longo dos anos da Era Heroica.
+
+Nota-se que o comportamento individual varia consideravelmente entre as lojas: enquanto alguns estabelecimentos demonstram oscilações cíclicas acentuadas com picos expressivos em determinados anos, outros mantêm uma trajetória mais estável. Essa desagregação permite identificar quais unidades sustentaram o crescimento observado no final do período e quais apresentaram maior volatilidade em suas receitas.
+
+```{r}
+#| label: fig-receita_individuais
+#| fig-cap: "Evolução da receita média individual por loja (1180–1189)."
+
+knitr::include_graphics("receita-individuais.pdf")
+```
+
+A avaliação da receita média das lojas ao longo dos dez anos da Era Heroica revela um cenário claro de expansão e fortalecimento financeiro da franquia ao término do período. Apesar da forte retração geral observada no ano 1186, a rede demonstrou notável capacidade de recuperação, encerrando a década de avaliação em seus maiores níveis históricos de faturamento (acima de R$ 2.500).
+
+Além disso, a análise desagregada comprovou que a evolução do faturamento consolidado resulta de desempenhos altamente heterogêneos entre as lojas. Dessa forma, os resultados fornecem a Hermes insumos estratégicos para mitigar futuras quedas, permitindo que a holding foque na replicação das melhores práticas comerciais adotadas pelas unidades que impulsionaram a forte recuperação registrada nos últimos anos.
+
+## Relação entre renda anual e ticket médio
+
+O intuito desta análise é investigar se existe relação entre a renda anual do cliente e o seu ticket médio nas lojas da franquia. Para tanto, considerou-se uma amostra contendo os dados de 1.200 clientes únicos registrados no banco de dados. Ambas as características consistem em variáveis quantitativas contínuas e foram analisadas em Reais, utilizando-se a conversão cambial fixa estipulada pelo cliente (1 dracma = R$ 4,75)
+
+O ticket médio de cada cliente foi calculado obtendo-se a média aritmética do valor total de todas as suas compras registradas na série histórica. Todas as análises inferenciais a seguir foram avaliadas adotando um nível de significância de 5%.
+
+Para a análise do perfil financeiro e de consumo da amostra, apresentamos os quadros a seguir, que revelam as estatísticas descritivas das variáveis de interesse.
+
+::: {#quad-resumo_renda layout-align="center" quad-pos="H"}
+
+\begin{tabular}{lr}
+\toprule
+\textbf{Estatística} & \textbf{Valor (R\$)} \\
+\midrule
+Média & 15.168,24 \\
+Desvio Padrão & 4.121,42 \\
+Mínimo & 2.909,09 \\
+$1^\circ$ Quartil & 12.308,15 \\
+Mediana & 15.124,57 \\
+$3^\circ$ Quartil & 17.833,34 \\
+Máximo & 33.659,17 \\
+CV (\%) & 27,17 \\
+\bottomrule
+\end{tabular}
+Medidas resumo da renda anual dos clientes
+:::
+
+::: {#quad-resumo_ticket layout-align="center" quad-pos="H"}
+
+\begin{tabular}{lr}
+\toprule
+\textbf{Estatística} & \textbf{Valor (R\$)} \\
+\midrule
+Média & 2.410,15 \\
+Desvio Padrão & 886,26 \\
+Mínimo & 561,36 \\
+$1^\circ$ Quartil & 1.758,06 \\
+Mediana & 2.323,30 \\
+$3^\circ$ Quartil & 2.955,26 \\
+Máximo & 6.042,91 \\
+CV (\%) & 36,77 \\
+\bottomrule
+\end{tabular}
+Medidas resumo do ticket médio dos clientes
+:::
+
+Observando o [@quad-resumo_renda] e o [@quad-resumo_ticket], nota-se que 50% dos clientes analisados concentram uma renda anual de até R\$ 15.124,57, apresentando um ticket médio mediano de R\$ 2.323,30. É interessante notar que, ao avaliarmos as dispersões relativas por meio do Coeficiente de Variação (CV), o ticket médio apresenta uma variabilidade maior (36,77%) do que a renda anual (27,17%), sugerindo que os padrões de gastos por compra variam de forma mais heterogênea do que o padrão de recebimentos anuais.
+
+```{r}
+#| label: fig-renda-ticket
+#| fig-cap: "Dispersão da renda anual pelo ticket médio dos clientes."
+#| echo: false
+#| warning: false
+#| message: false
+
+knitr::include_graphics("renda-ticket.pdf")
+```
+
+Avaliando o comportamento conjunto por meio da \ref{fig-renda-ticket}, percebe-se visualmente que os pontos formam um agrupamento de tendência crescente diagonal, indicando que clientes com maiores rendas anuais tendem a realizar compras de valores médios mais altos.
+
+Para confirmar essa observação linear, foram testadas as seguintes hipóteses:
+
+```{=latex}
+\hipoteses{Não existe correlação entre a renda anual e o ticket médio ($r = 0$)}{Existe correlação entre a renda anual e o ticket médio ($r \neq 0$)}
+``` 
+
+::: {#quad-teste_correlacao layout-align="center" quad-pos="H"}
+
+\begin{tabular}{lrr}
+\toprule
+\textbf{Variáveis} & \textbf{P-valor} & \textbf{Decisão do teste} \\
+\midrule
+Renda anual e ticket médio & <0,001 & Rejeita $H_0$ \\
+\bottomrule
+\end{tabular}
+P-valor do teste de correlação de Pearson entre a renda anual e o ticket médio
+:::
+
+Conforme detalhado no [@quad-teste_correlacao], o teste de correlação de Pearson resultou em um p-valor inferior a 0,001. Como esse valor é estritamente menor que o nível de significância de 5% adotado, rejeita-se a hipótese nula, comprovando-se a existência de uma relação linear estatisticamente significativa. Adicionalmente, a estimativa do coeficiente revelou um valor de $r = 0,54$, classificando a relação como uma correlação linear positiva e moderada.
+
+Por meio do teste de correlação de Pearson, constatou-se a existência de uma associação positiva, moderada e estatisticamente significativa ($p-valor < 0,001$; $r = 0,54$) ao nível de significância de 5%. A visualização das dispersões, aliada aos quadros resumo, indicou também que a volatilidade dos gastos (CV de 36,77%) se sobressai frente à dispersão da renda (CV de 27,17%). No geral, os resultados evidenciam que, à medida que a renda anual do cliente aumenta, o seu ticket médio de compra nas unidades da holding também apresenta uma tendência de aumento equivalente.
+
+Dessa forma, os achados fornecem ao cliente Hermes um importante subsídio comercial sobre o comportamento de consumo de sua base, indicando que estratégias voltadas para o público de maior poder aquisitivo possuem um potencial direto de elevar o faturamento médio por transação nas cidades-estado.
+
 ## Perfil da idade dos clientes de Atenas.
 
+O intuito desta análise é investigar o perfil etário dos clientes nas diferentes lojas da cidade-estado de Atenas, buscando identificar características demográficas e verificar a existência de diferenças estatisticamente significativas entre os estabelecimentos. Para a condução deste estudo exploratório, foram extraídas da base de dados duas variáveis principais: a idade dos clientes (variável quantitativa, expressa em anos) e a identificação da loja (variável qualitativa nominal, representativa das unidades comerciais de Atenas). A amostra final considerou o mapeamento de clientes únicos por estabelecimento, evitando possíveis distorções decorrentes da contabilização repetida de um mesmo consumidor em função da frequência de suas compras.
+
+Como etapa preliminar da análise inferencial, foram avaliados os pressupostos relacionados à distribuição dos dados e à dispersão das amostras. O teste de normalidade de Shapiro-Wilk apresentou um $p-valor < 0,001$, indicando evidências estatísticas de afastamento da distribuição normal. Em seguida, utilizou-se o teste de Fligner-Killeen para avaliar a homogeneidade das dispersões, cujo resultado ($p-valor = 0,95$) não forneceu evidências estatísticas de diferenças significativas de dispersão entre as lojas. Diante da ausência de normalidade indicada pelo teste de Shapiro-Wilk, optou-se pela utilização do teste não paramétrico de Kruskal-Wallis para comparar as distribuições etárias dos estabelecimentos. Ao nível de significância de 5%, o teste apresentou um $p-valor < 0,001$, permitindo rejeitar a hipótese nula de igualdade entre as distribuições. Dessa forma, existem evidências estatísticas de que o perfil etário dos clientes difere entre pelo menos duas das lojas analisadas, embora o resultado global não permita identificar, isoladamente, quais estabelecimentos apresentam diferenças entre si.
+
+Para detalhar o panorama identificado pelos testes de hipótese, apresentam-se, a seguir, as visualizações gráficas e os quadros estatísticos, que permitem comparar as características da distribuição etária dos clientes em cada unidade comercial.
+
+```{r}
+#| label: fig-idade_lojas_atenas
+#| fig-cap: "Perfil de idade dos clientes por loja na cidade-estado de Atenas."
+#| echo: false
+#| warning: false
+#| message: false
+
+knitr::include_graphics("idade-lojas-atenas.pdf")
+```
+
+```{r}
+#| label: tbl-resumo_idade
+#| tbl-cap: "Medidas resumo da idade dos clientes por loja em Atenas."
+#| echo: false
+#| warning: false
+#| message: false
+
+library(knitr)
+kable(tabela_resumo_idade, format = "markdown", digits = 2)
+```
+
+A análise visual do boxplot, apresentado na \ref{fig-idade_lojas_atenas}, permite observar semelhanças nas distribuições etárias das quatro lojas, especialmente em relação à dispersão dos valores centrais, representada pela amplitude das caixas interquartílicas. As medianas encontram-se próximas, variando entre 44 e 46 anos, enquanto as amplitudes interquartílicas variam de 9 a 10 anos, evidenciando uma dispersão central bastante semelhante entre os estabelecimentos. Na Rota Olímpica, por exemplo, o primeiro e o terceiro quartis indicam que os 50% centrais dos clientes possuem idades entre 41 e 51 anos, apresentando a maior mediana (46 anos) e a maior média entre as unidades (46,29 anos). Por outro lado, o Guia dos Viajantes apresenta a menor mediana (44 anos), enquanto o Correio de Hermes registra a menor média (44,70 anos). Observam-se também valores atípicos nas extremidades das distribuições, especialmente entre as idades mais elevadas, característica presente nas quatro lojas. Esses pontos indicam a existência de clientes com idades mais distantes da concentração central das respectivas unidades, sem que isso represente, por si só, uma diferença estatisticamente significativa entre os estabelecimentos.
+
+No que se refere aos resultados apresentados na \ref{tbl-resumo_idade}, observa-se que as médias das idades dos clientes são relativamente próximas entre as unidades, variando de 44,70 anos, no Correio de Hermes, a 46,29 anos, na Rota Olímpica. Os desvios padrão também apresentam valores bastante semelhantes, situando-se entre 6,75 e 6,87 anos. Além disso, os coeficientes de variação, compreendidos entre 14,85% e 15,14%, indicam que a dispersão relativa das idades é praticamente equivalente entre os estabelecimentos. Portanto, embora existam pequenas diferenças nos valores absolutos das medidas de tendência central, as lojas apresentam níveis semelhantes de variabilidade etária em relação às respectivas médias.
+
+Em conclusão, a análise da base de dados, considerando clientes únicos por estabelecimento, permitiu identificar características e diferenças no perfil etário dos consumidores das lojas da cidade-estado de Atenas. As medidas descritivas apontam para uma clientela ligeiramente mais velha na Rota Olímpica, que apresenta a maior média (46,29 anos) e a maior mediana (46 anos) entre as unidades analisadas. Em contrapartida, o Guia dos Viajantes registra a menor mediana (44 anos), enquanto o Correio de Hermes apresenta a menor média (44,70 anos). Embora essas diferenças sejam relativamente pequenas em termos absolutos, o teste de Kruskal-Wallis identificou diferenças estatisticamente significativas entre as distribuições etárias das lojas ($p-valor < 0,001$). Esse resultado evidencia que o perfil etário dos consumidores não apresenta uma distribuição estatisticamente equivalente em todos os estabelecimentos, embora não permita determinar especificamente quais unidades diferem entre si. Dessa maneira, os resultados oferecem à Hermes informações relevantes para compreender a composição demográfica de seus consumidores, podendo subsidiar o planejamento de estratégias comerciais que considerem as características observadas em cada unidade.
+
+Por meio do teste de Kruskal-Wallis, verificou-se a existência de diferenças estatisticamente significativas na distribuição das idades dos clientes entre as lojas da cidade-estado de Atenas ($p-valor < 0,001$). Complementarmente, a análise do boxplot e das medidas-resumo permitiu caracterizar o comportamento das distribuições etárias, evidenciando valores de tendência central próximos e níveis de dispersão relativa bastante semelhantes entre os estabelecimentos. Destaca-se a Rota Olímpica, que apresenta os maiores valores de média e mediana, indicando uma idade central ligeiramente superior em comparação às demais unidades. Em conjunto, esses resultados proporcionam à Hermes uma visão mais detalhada do perfil de seus consumidores, contribuindo para orientar decisões relacionadas às campanhas de marketing, à seleção de produtos e às abordagens de vendas. Assim, a análise fornece subsídios para o planejamento comercial das unidades de Atenas, considerando tanto as semelhanças quanto as particularidades observadas na composição etária de seus respectivos públicos.
+
+## Produtos mais vendidos nas lojas mais rentáveis de 1185
+
+O objetivo dessa análise é investigar quais são os três produtos mais vendidos nas três principais lojas da franquia no ano de 1185. Para alcançar esse objetivo, a investigação foi dividida em duas etapas: primeiramente, foi necessário identificar quais lojas apresentaram o maior faturamento (receita total) no ano de 1185. Em seguida, isolando-se os dados apenas dessas três unidades de maior sucesso, buscou-se identificar quais itens tiveram a maior saída (quantidade vendida) em cada uma delas.
+
+```{r}
+#| label: tbl-top3_lojas
+#| tbl-cap: "Top 3 produtos nas top 3 lojas"
+#| echo: false
+#| warning: false
+#| message: false
+
+library(knitr)
+kable(resultado_final, format = "markdown", digits = 2)
+```
+
+```{r}
+#| label: fig-top3_produtos
+#| fig-cap: "Quantidades vendidas: Top 3 produtos por loja"
+#| echo: false
+#| warning: false
+#| message: false
+
+knitr::include_graphics("top_3_produtos.pdf")
+```
+
+Apesar da simplicidade dos dados da \ref{tbl-top3_lojas}, podemos visualizar essa distribuição muito bem através do \ref{fig-top3_produtos}, facilitando a rápida comparação do volume de saída dos produtos líderes em suas respectivas lojas.
+
+Observando os resultados da \ref{tbl-top3_lojas} e da \ref{fig-top3_produtos}, nota-se como a demanda pelos produtos se comporta nas filiais de maior sucesso. A análise revela que o 'Escudo de Bronze' aparece como líder de vendas na loja Moeda Alada, e aparece como segundo mais vendido na loja Sandálias Aladas.
+Por outro lado, outro item de grande relevância é a 'Estátua de Mármore', presente no top 3 de duas filiais distintas , liderando as saídas na Sandálias Aladas e mantendo alta tração na Trocas Rápidas. O volume de saída entre os produtos campeões de cada filial apresenta variações que devem ser consideradas no planejamento de reposição, evitando rupturas de estoque dos itens mais cruciais para a operação dessas unidades.
+
+Além dos produtos campeões, é possível notar comportamentos diferentes no perfil de vendas de cada loja. Enquanto a Moeda Alada apresenta uma clara discrepância de volume entre o seu produto mais vendido e os subsequentes, a loja Trocas Rápidas possui um volume de saída extremamente equilibrado entre seus três principais itens ('Estátua de Mármore', 'Capa do Viajante' e 'Cajado de Caduceu'). Esse nivelamento sugere que, para a Trocas Rápidas, a atenção à reposição de estoque deve ser distribuída de forma quase igualitária entre os líderes de venda, ao passo que na Moeda Alada o esforço logístico primário deve ser garantir a disponibilidade contínua do Escudo de Bronze.
+
+Conclui-se que o desempenho excepcional das três principais lojas da rede no ano de 1185 foi fortemente impulsionado pelo alto volume de vendas de um grupo seleto de produtos. O monitoramento contínuo das preferências dos consumidores nas praças mais rentáveis é fundamental para a saúde financeira do negócio. Os dados levantados oferecem ao cliente um direcionamento claro para otimizar suas compras, direcionar o foco das equipes de vendas e maximizar a rentabilidade dos itens com maior aderência ao público dessas filiais específicas.
+
 # Conclusões
+
+O presente projeto teve como objetivo principal analisar os dados transacionais, demográficos e financeiros da Hermes Empório Ltda., buscando compreender o perfil de sua clientela e o comportamento de vendas em suas filiais. Por meio de análises estatísticas descritivas e inferenciais, buscou-se fornecer subsídios quantitativos para embasar as tomadas de decisão e otimizar as operações comerciais da rede de lojas ao longo das cidades-estado da Grécia Antiga.
+
+No que tange à evolução financeira, a análise da década de 1180 a 1189 evidenciou uma trajetória de resiliência e fortalecimento da franquia. Apesar de uma forte retração na receita média no ano de 1186, a rede demonstrou notável capacidade de recuperação, atingindo seus maiores patamares históricos ao final do período. Notou-se, contudo, que esse crescimento global resultou de desempenhos altamente heterogêneos entre as unidades, sugerindo a necessidade de mapear e replicar as práticas comerciais das filiais de maior sucesso para mitigar as oscilações das demais.
+
+A investigação sobre o perfil financeiro de consumo revelou uma associação estatisticamente significativa, positiva e moderada entre a renda anual dos clientes e o ticket médio gasto nas lojas. Isso indica que consumidores de maior poder aquisitivo tendem a realizar compras de maior valor, oferecendo à gestão um direcionamento claro para estratégias de segmentação de mercado focadas em maximizar o faturamento por transação.
+
+O mapeamento demográfico focado em Atenas comprovou a existência de diferenças estatisticamente significativas no perfil etário dos consumidores entre as diversas unidades locais. Observou-se que certos estabelecimentos, como a Rota Olímpica, tendem a atrair um público ligeiramente mais maduro em comparação a outras filiais, fornecendo informações vitais para a personalização de campanhas de marketing e adaptação das abordagens de vendas ao público específico de cada praça.
+
+Por fim, a avaliação do desempenho de produtos no ano de 1185 evidenciou que o faturamento das lojas mais rentáveis é sustentado por itens-chave, como o 'Escudo de Bronze' e a 'Estátua de Mármore'. A análise também apontou que o equilíbrio no volume de saída desses itens líderes varia conforme a filial, demandando um planejamento logístico e de reposição de estoque adaptado à realidade comercial exclusiva de cada estabelecimento para evitar rupturas.
+
+Em síntese, os resultados apresentados ao longo deste projeto oferecem à diretoria da Hermes Empório um diagnóstico detalhado sobre as alavancas operacionais de seu negócio. A consolidação dos achados sugere que a maximização dos lucros futuros dependerá da capacidade da empresa de alinhar seu planejamento de estoque aos itens de maior demanda regional, adequar sua comunicação às particularidades etárias de cada loja e direcionar esforços comerciais para a fidelização de clientes de alta renda, garantindo assim a sustentabilidade e a expansão contínua da franquia.

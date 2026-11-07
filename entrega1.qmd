@@ -64,7 +64,7 @@ Nota-se que o comportamento individual varia consideravelmente entre as lojas: e
 #| label: fig-receita_individuais
 #| fig-cap: "Evolução da receita média individual por loja (1180–1189)."
 
-grafico_individuais
+knitr::include_graphics("receita-individuais.pdf")
 ```
 
 A avaliação da receita média das lojas ao longo dos dez anos da Era Heroica revela um cenário claro de expansão e fortalecimento financeiro da franquia ao término do período. Apesar da forte retração geral observada no ano 1186, a rede demonstrou notável capacidade de recuperação, encerrando a década de avaliação em seus maiores níveis históricos de faturamento (acima de R$ 2.500).
