@@ -61,9 +61,12 @@ analise_renda_ticket <- hermes_completo |>
 # Com base nos conhecimentos de métodos 2, vou fazer um teste de correlação de 
 # Spearman.
 
-teste_correlacao <- cor.test(analise_renda_ticket$Renda_Anual_Reais, 
-                             analise_renda_ticket$Ticket_Medio_Reais,
-                             method = "pearson")
+teste_correlacao <- cor.test(
+  analise_renda_ticket$Renda_Anual_Reais, 
+  analise_renda_ticket$Ticket_Medio_Reais,
+  method = "pearson",
+  conf.level = 0.95
+)
 print(teste_correlacao)
 
 # Ave maria esse p-valor é tão pequeno que o R até buga.

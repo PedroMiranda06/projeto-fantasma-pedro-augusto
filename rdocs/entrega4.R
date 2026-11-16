@@ -69,12 +69,37 @@ resultado_final <- dados_1185 %>%
   slice_head(n = 3)
 
 # gráfico sobre os produtos
-grafico_produtos = ggplot(resultado_final, aes(x = reorder(NomeProduto, QuantidadeTotal), y = QuantidadeTotal, fill = NomeLoja)) +
-  geom_col(position = "dodge", show.legend = FALSE) +
-  facet_wrap(~ NomeLoja, scales = "free_y", ncol = 1) +
-  coord_flip() +
-  labs(x = "Produto",
-       y = "Quantidade Total Vendida") +
-  theme_estat()+
-  scale_x_discrete()
+grafico_produtos <- ggplot(resultado_final) +
+  aes(
+    x = fct_reorder(NomeLoja, QuantidadeTotal, .desc = TRUE), 
+    y = QuantidadeTotal, 
+    fill = NomeProduto, 
+    label = QuantidadeTotal
+  ) +
+  geom_col(position = position_dodge2(preserve = "single", padding = 0)) +
+  geom_text(
+    position = position_dodge(width = 0.9),
+    vjust = -0.5, hjust = 0.5,
+    size = 3
+  ) +
+  scale_y_continuous(limits = c(0, 52)) + # Dá margem no topo para o "46" não cortar
+  labs(
+    x = "Loja",
+    y = "Quantidade Total Vendida",
+    fill = "Produto"
+  ) +
+  theme_estat() +
+  scale_x_discrete() +
+  guides(
+    fill = guide_legend(
+      nrow = 3,               # Distribui os 7 produtos em 3 linhas organizadas
+      title.position = "top", # Coloca o título "Produto" no topo, centralizado
+      title.hjust = 0.5
+    )
+  ) +
+  theme(
+    legend.text = element_text(size = 8),  # Ajusta levemente o tamanho do texto da legenda
+    legend.title = element_text(size = 9, face = "bold")
+  )
+
 ggsave(filename = "top_3_produtos.pdf", plot = grafico_produtos, width = 158, height = 93, units = "mm")

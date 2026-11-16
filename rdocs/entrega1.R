@@ -60,30 +60,25 @@ view(hermes_completo)
 #
 # Como a coluna "Data" conta os dias e os meses, vou separá-la em uma nova
 # coluna somente com os anos, para que possa fazer a análise:
-analise_receita <- hermes_completo |>
-  # Extrai os 4 primeiros caracteres da data como Ano e converte para número
+receita_loja_ano <- hermes_completo |>
   mutate(
     Ano = as.numeric(substr(Data, 1, 4)),
-    Receita_Dracma = (Quantidade * PrecoUnitario_drac),
-    Receita_Reais = (Quantidade * PrecoUnitario_drac) * 4.75
+    Receita_Reais = Quantidade * PrecoUnitario_drac * 4.75
   ) |>
-  # Agrupando por ano e por loja
   group_by(Ano, LojaID, NomeLoja) |>
-  # Calculando a média da receita
-  summarise(
-    Receita_Media_Dracma = mean(Receita_Dracma),
-    Receita_Media_Reais = mean(Receita_Reais),
-    Total_Vendas = n(),
-    .groups = "drop")
+  summarise(Receita_Total_Loja = sum(Receita_Reais, na.rm = TRUE), .groups = "drop")
 
-View(analise_receita)
+# Passo 2: Calcular a receita média por loja para cada ano
+receita_geral_ano <- receita_loja_ano |>
+  group_by(Ano) |>
+  summarise(Receita_Media_Reais = mean(Receita_Total_Loja, na.rm = TRUE))
 #
 # Com esses dados coletados, podemos partir para a visualização dos dados no
 # Power BI.
 #
 # Vou tentar exportar a tabela para o diretório do Github para poder jogá-la no
 # Power BI.
-write.csv(analise_receita, "analise_receita.csv")
+write.csv(receita_geral_ano, "receita_geral_ano.csv")
 # Descobri agora que não precisa colocar no Power BI por agora, tenho que 
 # entregar no  arquivo .qmd
 # 
@@ -91,38 +86,17 @@ write.csv(analise_receita, "analise_receita.csv")
 # uma segunda análise de cada loja individualmente, para dar uma profundidade 
 # maneira nas análises
 #
-# Para fazer isso vou criar uma nova tabela que faz a média de todos as lojas:
-receita_geral_ano <- analise_receita |>
-  group_by(Ano) |>
-  summarise(Receita_Media_Reais = mean(Receita_Media_Reais, na.rm = TRUE)) 
 #
 # Agora vou fazer o gráfico massa
-grafico_conjunto = ggplot(receita_geral_ano, aes(x = Ano, y = Receita_Media_Reais, group = 1)) +
+grafico_conjunto <- ggplot(receita_geral_ano, aes(x = Ano, y = Receita_Media_Reais, group = 1)) +
   geom_line(linewidth = 1, colour = "#A11D21") +
-  geom_point(colour = "#A11D21", size = 2) +
-  labs(
-    title = "Média total das lojas",
-    x = "Ano (Era Heroica)", 
-    y = "Receita média geral em reais (R$)"
-  ) +
-  theme_estat()
-#
-# Agora vou fazer o gráfico, usando um facet_wrap, para mostrar tendências 
-# individuais de cada uma das lojas.
-grafico_individuais = ggplot(analise_receita, aes(x = Ano, y = Receita_Media_Reais, group = NomeLoja)) +
-  geom_line(linewidth = 0.8, colour = "#A11D21") +
-  geom_point(colour = "#A11D21", size = 1.5) +
-  facet_wrap(~ NomeLoja, ) + 
+  geom_point(colour = "#A11D21", size = 2.5) +
   labs(
     x = "Ano (Era Heroica)", 
-    y = "Receita média em reais (R$)"
+    y = "Receita média das lojas (R$)"
   ) +
   theme_estat() +
-  theme(
-    axis.text.x = element_text(angle = 90, hjust = 1) 
-  )
+  scale_x_continuous(breaks = 1180:1189, labels = as.character(1180:1189))
 #
 # Agora vou salvar os gráficos para por no .qmd:
 ggsave("receita-conjunta.pdf", plot = grafico_conjunto,  width = 158, height = 93, units = "mm")
-
-ggsave("receita-individuais.pdf", plot = grafico_individuais, width = 158, height = 130, units = "mm")
