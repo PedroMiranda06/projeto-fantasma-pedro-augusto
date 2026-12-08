@@ -1,0 +1,49 @@
+"0","#| include: false"
+"0","source(""rdocs/entrega3.R"")"
+"2","Instalando pacote em ‘C:/Users/User/AppData/Local/R/win-library/4.4’
+(como ‘lib’ não foi especificado)
+"
+"2","Aviso: cannot open URL 'https://www.stats.ox.ac.uk/pub/RWin/bin/windows/contrib/4.4/PACKAGES.rds': HTTP status was '404 Not Found'"
+"2","Aviso: cannot open URL 'https://www.stats.ox.ac.uk/pub/RWin/bin/windows/contrib/4.4/PACKAGES.gz': HTTP status was '404 Not Found'"
+"2","Aviso: cannot open URL 'https://www.stats.ox.ac.uk/pub/RWin/bin/windows/contrib/4.4/PACKAGES': HTTP status was '404 Not Found'"
+"2","Aviso: não é possível acessar o índice para o repositório http://www.stats.ox.ac.uk/pub/RWin/bin/windows/contrib/4.4:
+  não foi possível abrir a URL 'http://www.stats.ox.ac.uk/pub/RWin/bin/windows/contrib/4.4/PACKAGES'"
+"2","tentando a URL 'https://cran.rstudio.com/bin/windows/contrib/4.4/xlsx_0.6.5.zip'
+"
+"2","Content type 'application/zip'"
+"2"," length 380779 bytes (371 KB)
+"
+"2","downloaded 371 KB
+
+"
+"1","pacote ‘xlsx’ desempacotado com sucesso e somas MD5 verificadas
+"
+"1","
+"
+"1",""
+"1","Os pacotes binários baixados estão em
+	C:\Users\User\AppData\Local\Temp\Rtmpa2ZVoZ\downloaded_packages"
+"1",""
+"1","
+"
+"2","
+xlsx installed
+"
+"2","Instalando pacote em ‘C:/Users/User/AppData/Local/R/win-library/4.4’
+(como ‘lib’ não foi especificado)
+"
+"2","instalando a dependência ‘rlang’ também
+
+"
+"2","Aviso: cannot open URL 'https://www.stats.ox.ac.uk/pub/RWin/bin/windows/contrib/4.4/PACKAGES.rds': HTTP status was '404 Not Found'"
+"2","Aviso: cannot open URL 'https://www.stats.ox.ac.uk/pub/RWin/bin/windows/contrib/4.4/PACKAGES.gz': HTTP status was '404 Not Found'"
+"2","Aviso: cannot open URL 'https://www.stats.ox.ac.uk/pub/RWin/bin/windows/contrib/4.4/PACKAGES': HTTP status was '404 Not Found'"
+"2","Aviso: não é possível acessar o índice para o repositório http://www.stats.ox.ac.uk/pub/RWin/bin/windows/contrib/4.4:
+  não foi possível abrir a URL 'http://www.stats.ox.ac.uk/pub/RWin/bin/windows/contrib/4.4/PACKAGES'"
+"1","
+"
+"1",""
+"1","  Existe uma versão binária disponível, mas a versão de código-fonte é posterior"
+"1",""
+"1",":
+"

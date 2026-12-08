@@ -1,0 +1,41 @@
+"1","
+"
+"1","  Binaries will be installed
+"
+"2","tentando a URL 'https://cran.rstudio.com/bin/windows/contrib/4.4/rlang_1.2.0.zip'
+"
+"2","Content type 'application/zip'"
+"2"," length 1646746 bytes (1.6 MB)
+"
+"2","downloaded 1.6 MB
+
+"
+"2","tentando a URL 'https://cran.rstudio.com/bin/windows/contrib/4.4/ggrepel_0.9.8.zip'
+"
+"2","Content type 'application/zip'"
+"2"," length 677993 bytes (662 KB)
+"
+"2","downloaded 662 KB
+
+"
+"1","pacote ‘rlang’ desempacotado com sucesso e somas MD5 verificadas
+"
+"2","Aviso: não foi possível remover a instalação prévia do pacote ‘rlang’"
+"2","Aviso: problem copying C:\Users\User\AppData\Local\R\win-library\4.4\00LOCK\rlang\libs\x64\rlang.dll to C:\Users\User\AppData\Local\R\win-library\4.4\rlang\libs\x64\rlang.dll: Permission denied"
+"2","Aviso: ‘rlang’ restaurado"
+"1","pacote ‘ggrepel’ desempacotado com sucesso e somas MD5 verificadas
+"
+"1","
+"
+"1",""
+"1","Os pacotes binários baixados estão em
+	C:\Users\User\AppData\Local\Temp\Rtmp8U1Rfc\downloaded_packages"
+"1",""
+"1","
+"
+"2","
+ggrepel installed
+"
+"2","Aviso: Failed to install/load:
+xlsx, ggrepel"
+"0","#| include: false"
