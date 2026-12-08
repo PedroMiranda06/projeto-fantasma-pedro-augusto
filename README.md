@@ -5,9 +5,13 @@ Projeto desenvolvido como etapa técnica do processo seletivo da ESTAT (Empresa 
 O projeto consistiu na análise de uma grande base de dados fictícia sobre o desempenho operacional e o perfil dos clientes de uma rede de franquias. O objetivo principal foi extrair insights estratégicos para tomada de decisão a partir da aplicação de técnicas estatísticas rigorosas.
 
 ## Objetivos e Análises Realizadas
+
 **1-** Faturamento e Receita: Avaliação do comportamento da receita média entre as diferentes lojas da rede.
+
 **2-** Perfil Financeiro do Cliente: Análise da relação entre a renda anual dos clientes e o ticket médio gasto.
+
 **3-** Demografia e Comportamento: Caracterização do perfil demográfico (faixa etária, hábitos) dos consumidores.
+
 **4-** Desempenho de Produtos: Mapeamento dos Top 3 produtos mais vendidos nas Top 3 unidades de maior faturamento.
 
 ## Metodologia Estatística e Ferramentas
