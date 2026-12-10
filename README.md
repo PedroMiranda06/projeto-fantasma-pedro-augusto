@@ -1,4 +1,5 @@
-# Análise Estatística de Dados de Franquia (Projeto Fantasma)
+# Análise Estatística de Dados de Franquia Fictícia (Projeto Fantasma)
+Por privacidade e proteção dos dados e processos de criação de relatórios da empresa, retirei alguns documentos que revelavam como foi feita a padronização do documento e similares.
 Projeto desenvolvido como etapa técnica do processo seletivo da ESTAT (Empresa Júnior de Estatística da UnB), focado em análise exploratória, testes de hipóteses estatísticas e geração de relatórios automatizados.
 
 ## Visão Geral do Projeto
